@@ -7,6 +7,8 @@ on:
     paths:
       - .upptimerc.yml
       - package.json
+      - assets/avis-maintenance-*.js
+      - worker/**
       - tests/**
       - .github/workflows/monitoring-config.yml
   push:
@@ -15,6 +17,8 @@ on:
     paths:
       - .upptimerc.yml
       - package.json
+      - assets/avis-maintenance-*.js
+      - worker/**
       - tests/**
       - .github/workflows/monitoring-config.yml
   workflow_dispatch:

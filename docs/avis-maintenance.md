@@ -1,0 +1,9 @@
+# Avis de maintenance dans les interfaces VIGIAO
+
+Les interfaces chargent le module versionné `https://status.vigiao.fr/avis-maintenance-v1.js` avec une empreinte d’intégrité et un emplacement vide `data-vigiao-maintenance`. Upptime publie les fichiers de `assets/` à la racine du site. Conserver cette version à son URL pour les interfaces déjà livrées. Pour faire évoluer le module publié, ajouter une nouvelle version et actualiser les intégrations.
+
+Le Worker expose `GET https://api.status.vigiao.fr/v1/maintenances`. Son domaine dédié figure dans `worker/wrangler.toml`. Il lit les tickets publics portant le label `maintenance` avec la permission GitHub « Issues: read » en plus des permissions existantes. Il mutualise les réponses pendant 15 secondes par point de présence. Le navigateur interroge ce flux toutes les 30 secondes lorsque l’onglet est visible et à son réveil.
+
+Une intervention ouverte devient visible dix minutes avant son début. Le bandeau indique le service, l’impact et la fin estimée en heure de Paris. Upptime peut clore automatiquement une fenêtre expirée lors d’une sonde. En cas de dépassement prévu, prolonger la fenêtre avant son échéance. Le nouvel horaire est repris par les interfaces. La clôture du ticket après le début déclenche un avis de fin visible pendant dix minutes. Pour un onglet qui avait vu l’intervention, ce délai commence à la première lecture de sa clôture, y compris au retour d’une absence de moins de 24 heures. Une estimation dépassée ou une erreur de lecture ne vaut jamais clôture. Les interventions simultanées sont nommées séparément.
+
+Pour la mise en service, publier le Worker avec son domaine et vérifier le flux, puis publier l’asset via le workflow Static Site CI et vérifier son empreinte avant de livrer les interfaces. Aucun ticket de maintenance de démonstration n’est nécessaire sur la page publique.

@@ -1,4 +1,6 @@
-// Worker de la page de statut VIGIAO (status.vigiao.fr). Deux rôles :
+import { maintenanceFeed } from "./maintenance.mjs";
+
+// Worker de la page de statut VIGIAO (status.vigiao.fr). Trois rôles :
 // 1. `scheduled` : donner un top départ régulier à la sonde Upptime
 //    « Uptime CI » (repo inotekk/status) via l'API GitHub, car les crons
 //    GitHub Actions dérivent fortement aux heures de charge. La mesure
@@ -9,9 +11,11 @@
 //    La clé Brevo et le numéro destinataire restent en secrets Cloudflare :
 //    le repo GitHub, public, ne détient qu'un jeton d'appel opaque.
 //
+// 3. Servir la projection publique des maintenances aux interfaces VIGIAO.
+//
 // Secrets requis (wrangler secret put ...) :
 // - GITHUB_TOKEN   : PAT fine-grained limité au repo inotekk/status,
-//                    permission « Actions : Read and write ».
+//                    permissions « Actions : Read and write » et « Issues : Read ».
 // - SMS_HOOK_TOKEN : jeton d'appel partagé avec le workflow GitHub.
 // - BREVO_API_KEY  : clé API Brevo (SMS transactionnels).
 // - ALERTE_SMS_TO  : numéro destinataire, format international sans « + »
@@ -67,6 +71,12 @@ export default {
   // le SMS de panne (issue ouverte) ou de rétablissement (issue fermée) via
   // Brevo. Ne journalise ni ne renvoie jamais le numéro destinataire.
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.hostname === "api.status.vigiao.fr") {
+      if (url.pathname !== "/v1/maintenances") return new Response(null, { status: 404 });
+      if (request.method !== "GET") return new Response(null, { status: 405 });
+      return maintenanceFeed(env.GITHUB_TOKEN, caches.default);
+    }
     if (request.method !== "POST") return new Response(null, { status: 405 });
     const jeton = (request.headers.get("Authorization") || "").replace(
       /^Bearer /,

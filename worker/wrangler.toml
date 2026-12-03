@@ -9,5 +9,9 @@ name = "vigiao-status-cron"
 main = "index.js"
 compatibility_date = "2026-07-01"
 
+# Conserver aussi workers.dev, destinataire du workflow SMS existant.
+workers_dev = true
+routes = [{ pattern = "api.status.vigiao.fr", custom_domain = true }]
+
 [triggers]
 crons = ["*/5 * * * *"]
