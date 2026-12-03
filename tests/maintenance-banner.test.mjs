@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { noticeAt, observeWindows } from "../assets/avis-maintenance-v3.js";
+import { noticeAt, observeWindows } from "../assets/avis-maintenance-v4.js";
 
 const start = Date.parse("2026-12-03T17:20:00+01:00");
 const minute = 60_000;
