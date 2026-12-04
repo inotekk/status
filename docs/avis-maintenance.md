@@ -1,6 +1,6 @@
 # Avis de maintenance dans les interfaces VIGIAO
 
-Les interfaces chargent le module versionné `https://status.vigiao.fr/avis-maintenance-v4.js` avec une empreinte d’intégrité et un emplacement vide `data-vigiao-maintenance`. Upptime publie les fichiers de `assets/` à la racine du site. Conserver les versions déjà publiées à leurs URL pour les interfaces qui les chargent encore. Pour faire évoluer le module publié, ajouter une nouvelle version et actualiser les intégrations.
+Les interfaces chargent le module versionné `https://status.vigiao.fr/avis-maintenance-v5.js` avec une empreinte d’intégrité et un emplacement vide `data-vigiao-maintenance`. Upptime publie les fichiers de `assets/` à la racine du site. Conserver les versions déjà publiées à leurs URL pour les interfaces qui les chargent encore. Pour faire évoluer le module publié, ajouter une nouvelle version et actualiser les intégrations.
 
 Le Worker expose `GET https://api.status.vigiao.fr/v1/maintenances`. Son domaine dédié figure dans `worker/wrangler.toml`. Il lit les tickets publics portant le label `maintenance` avec la permission GitHub « Issues: read » en plus des permissions existantes. Il mutualise les réponses pendant 15 secondes par point de présence. Le navigateur interroge ce flux toutes les 30 secondes lorsque l’onglet est visible et à son réveil.
 
