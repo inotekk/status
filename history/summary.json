@@ -4,18 +4,20 @@
     "url": "https://ao.inotekk.com/api/v1/health",
     "icon": "https://icons.duckduckgo.com/ip3/ao.inotekk.com.ico",
     "slug": "application-vigiao",
-    "status": "down",
+    "status": "up",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
+    "uptimeDay": "99.93%",
+    "uptimeWeek": "99.99%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 687,
-    "timeDay": 502,
-    "timeWeek": 562,
-    "timeMonth": 582,
+    "timeDay": 585,
+    "timeWeek": 575,
+    "timeMonth": 585,
     "timeYear": 687,
-    "dailyMinutesDown": {}
+    "dailyMinutesDown": {
+      "2026-12-14": 1
+    }
   },
   {
     "name": "Veille marchés publics",
@@ -43,36 +45,40 @@
     "url": "https://vigiao.fr",
     "icon": "https://icons.duckduckgo.com/ip3/vigiao.fr.ico",
     "slug": "site-vigiao-fr",
-    "status": "down",
+    "status": "up",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
+    "uptimeDay": "99.92%",
+    "uptimeWeek": "99.99%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 648,
-    "timeDay": 678,
-    "timeWeek": 677,
-    "timeMonth": 694,
-    "timeYear": 648,
-    "dailyMinutesDown": {}
+    "time": 649,
+    "timeDay": 759,
+    "timeWeek": 697,
+    "timeMonth": 698,
+    "timeYear": 649,
+    "dailyMinutesDown": {
+      "2026-12-14": 1
+    }
   },
   {
     "name": "Ma veille",
     "url": "https://veille.vigiao.fr",
     "icon": "https://icons.duckduckgo.com/ip3/veille.vigiao.fr.ico",
     "slug": "espace-client",
-    "status": "down",
+    "status": "up",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
+    "uptimeDay": "99.92%",
+    "uptimeWeek": "99.99%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 441,
-    "timeDay": 474,
-    "timeWeek": 452,
-    "timeMonth": 460,
-    "timeYear": 441,
-    "dailyMinutesDown": {}
+    "time": 442,
+    "timeDay": 560,
+    "timeWeek": 476,
+    "timeMonth": 466,
+    "timeYear": 442,
+    "dailyMinutesDown": {
+      "2026-12-14": 1
+    }
   },
   {
     "name": "Provisionnement des accès clients",
