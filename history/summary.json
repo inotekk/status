@@ -4,10 +4,10 @@
     "url": "https://ao.inotekk.com/api/v1/health",
     "icon": "https://icons.duckduckgo.com/ip3/ao.inotekk.com.ico",
     "slug": "application-vigiao",
-    "status": "up",
+    "status": "down",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
+    "uptimeDay": "99.94%",
+    "uptimeWeek": "99.99%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 687,
@@ -15,7 +15,9 @@
     "timeWeek": 562,
     "timeMonth": 582,
     "timeYear": 687,
-    "dailyMinutesDown": {}
+    "dailyMinutesDown": {
+      "2026-12-14": 1
+    }
   },
   {
     "name": "Veille marchés publics",
@@ -43,10 +45,10 @@
     "url": "https://vigiao.fr",
     "icon": "https://icons.duckduckgo.com/ip3/vigiao.fr.ico",
     "slug": "site-vigiao-fr",
-    "status": "up",
+    "status": "down",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
+    "uptimeDay": "99.95%",
+    "uptimeWeek": "99.99%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 648,
@@ -54,16 +56,18 @@
     "timeWeek": 677,
     "timeMonth": 694,
     "timeYear": 648,
-    "dailyMinutesDown": {}
+    "dailyMinutesDown": {
+      "2026-12-14": 1
+    }
   },
   {
     "name": "Ma veille",
     "url": "https://veille.vigiao.fr",
     "icon": "https://icons.duckduckgo.com/ip3/veille.vigiao.fr.ico",
     "slug": "espace-client",
-    "status": "up",
+    "status": "down",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.97%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
@@ -72,16 +76,18 @@
     "timeWeek": 452,
     "timeMonth": 460,
     "timeYear": 441,
-    "dailyMinutesDown": {}
+    "dailyMinutesDown": {
+      "2026-12-14": 0
+    }
   },
   {
     "name": "Provisionnement des accès clients",
     "url": "https://veille.vigiao.fr/api/health/ao-provisioning",
     "icon": "https://icons.duckduckgo.com/ip3/veille.vigiao.fr.ico",
     "slug": "provisionnement-acces-clients",
-    "status": "up",
+    "status": "down",
     "uptime": "99.98%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.98%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.98%",
@@ -91,7 +97,8 @@
     "timeMonth": 411,
     "timeYear": 415,
     "dailyMinutesDown": {
-      "2026-09-17": 30
+      "2026-09-17": 30,
+      "2026-12-14": 0
     }
   }
 ]
