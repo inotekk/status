@@ -6,18 +6,16 @@
     "slug": "application-vigiao",
     "status": "up",
     "uptime": "100.00%",
-    "uptimeDay": "99.93%",
-    "uptimeWeek": "99.99%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 687,
-    "timeDay": 585,
-    "timeWeek": 575,
-    "timeMonth": 585,
-    "timeYear": 687,
-    "dailyMinutesDown": {
-      "2026-12-14": 1
-    }
+    "time": 685,
+    "timeDay": 550,
+    "timeWeek": 551,
+    "timeMonth": 580,
+    "timeYear": 685,
+    "dailyMinutesDown": {}
   },
   {
     "name": "Veille marchés publics",
@@ -30,11 +28,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.98%",
-    "time": 648,
-    "timeDay": 350,
+    "time": 646,
+    "timeDay": 371,
     "timeWeek": 394,
-    "timeMonth": 432,
-    "timeYear": 648,
+    "timeMonth": 429,
+    "timeYear": 646,
     "dailyMinutesDown": {
       "2026-08-29": 23,
       "2026-08-28": 15
@@ -47,18 +45,16 @@
     "slug": "site-vigiao-fr",
     "status": "up",
     "uptime": "100.00%",
-    "uptimeDay": "99.92%",
-    "uptimeWeek": "99.99%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 649,
-    "timeDay": 759,
-    "timeWeek": 697,
-    "timeMonth": 698,
+    "timeDay": 710,
+    "timeWeek": 696,
+    "timeMonth": 696,
     "timeYear": 649,
-    "dailyMinutesDown": {
-      "2026-12-14": 1
-    }
+    "dailyMinutesDown": {}
   },
   {
     "name": "Ma veille",
@@ -67,18 +63,16 @@
     "slug": "espace-client",
     "status": "up",
     "uptime": "100.00%",
-    "uptimeDay": "99.92%",
-    "uptimeWeek": "99.99%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
     "time": 442,
-    "timeDay": 560,
-    "timeWeek": 476,
-    "timeMonth": 466,
+    "timeDay": 525,
+    "timeWeek": 478,
+    "timeMonth": 465,
     "timeYear": 442,
-    "dailyMinutesDown": {
-      "2026-12-14": 1
-    }
+    "dailyMinutesDown": {}
   },
   {
     "name": "Provisionnement des accès clients",
@@ -92,9 +86,9 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.98%",
     "time": 414,
-    "timeDay": 317,
-    "timeWeek": 368,
-    "timeMonth": 407,
+    "timeDay": 336,
+    "timeWeek": 382,
+    "timeMonth": 404,
     "timeYear": 414,
     "dailyMinutesDown": {
       "2026-09-17": 30
