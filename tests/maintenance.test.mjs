@@ -53,7 +53,20 @@ test("le flux parcourt les pages, préfère la clôture récente et mutualise le
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), "*");
   assert.deepEqual((await response.clone().json()).windows.map(w => [w.id, w.closed]), [[12, Date.parse(closed)], [16, null]]);
   assert.equal(calls.length, 3);
-  assert.equal(await maintenanceFeed("fixture", { match: async () => response }, assert.fail), response);
+});
+
+test("le navigateur ne conserve jamais le flux, même quand Cloudflare allonge la durée de la copie partagée", async () => {
+  let stored;
+  const store = { ...cache, put: async (_key, response) => { stored = response; } };
+  const fresh = await maintenanceFeed("fixture", store, async () => Response.json([issue]), start);
+  assert.equal(fresh.headers.get("Cache-Control"), "no-store");
+  assert.equal(stored.headers.get("Cache-Control"), "public, max-age=15");
+  const rewritten = new Response(stored.body, { headers: { ...Object.fromEntries(stored.headers), "Cache-Control": "public, max-age=14400" } });
+  const hit = await maintenanceFeed("fixture", { match: async () => rewritten }, assert.fail);
+  assert.equal(hit.headers.get("Cache-Control"), "no-store");
+  assert.equal(hit.headers.get("Access-Control-Allow-Origin"), "*");
+  assert.match(hit.headers.get("Content-Type"), /application\/json/);
+  assert.deepEqual(await hit.json(), await fresh.json());
 });
 
 test("une erreur de lecture ne renvoie ni liste vide ni rétablissement", async () => {

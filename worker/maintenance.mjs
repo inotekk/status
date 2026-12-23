@@ -1,7 +1,17 @@
 // Projection publique des mêmes tickets de maintenance que la page Upptime.
 const ISSUES = "https://api.github.com/repos/inotekk/status/issues";
 const RECENT_MS = 24 * 60 * 60 * 1000;
-const HEADERS = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=15" };
+const HEADERS = { "Access-Control-Allow-Origin": "*" };
+// Durée de la copie partagée entre visiteurs, côté Cloudflare uniquement.
+const SHARED = { ...HEADERS, "Cache-Control": "public, max-age=15" };
+// Le navigateur ne garde rien : il relit déjà le flux toutes les 30 secondes.
+const CLIENT = { ...HEADERS, "Cache-Control": "no-store", "Content-Type": "application/json" };
+
+/**
+ * Sert le flux au navigateur sans reprendre les en-têtes de la copie partagée : en sortie de cache,
+ * Cloudflare y porte la durée à 4 heures (réglage du domaine), et un avis clos restait affiché.
+ */
+const toClient = response => new Response(response.body, { headers: CLIENT });
 
 /** Extrait uniquement les horaires et les services du commentaire Upptime. */
 export function publicWindow(issue) {
@@ -46,18 +56,18 @@ async function listWindows(state, since, token, fetchIssues) {
 export async function maintenanceFeed(token, cache, fetchIssues = fetch, now = Date.now()) {
   const key = "https://api.status.vigiao.fr/v1/maintenances";
   const cached = await cache.match(key);
-  if (cached) return cached;
+  if (cached) return toClient(cached);
   try {
     // Lire les clôtures après les ouvertures : un ticket clos entre les lectures reste représenté.
     const since = now - RECENT_MS;
     const open = await listWindows("open", since, token, fetchIssues);
     const closed = await listWindows("closed", since, token, fetchIssues);
     const windows = [...new Map([...open, ...closed].map(window => [window.id, window])).values()];
-    const response = Response.json({ windows }, { headers: HEADERS });
+    const response = Response.json({ windows }, { headers: SHARED });
     await cache.put(key, response.clone());
-    return response;
+    return toClient(response);
   } catch (error) {
     console.error("Lecture des maintenances indisponible", error.message);
-    return new Response(null, { status: 503, headers: { ...HEADERS, "Cache-Control": "no-store" } });
+    return new Response(null, { status: 503, headers: CLIENT });
   }
 }
